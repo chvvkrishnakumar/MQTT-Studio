@@ -1,5 +1,6 @@
 import mqtt, { type MqttClient } from 'mqtt';
 import { connections as connectionsRepo, messages as messagesRepo } from '../db';
+import { loadTlsOptions } from './tls';
 import type {
   Connection,
   ConnectionDelta,
@@ -55,14 +56,20 @@ class MqttManager {
     this.lastError.delete(id);
     this.setStatus(id, 'connecting');
     const url = `${c.protocol}://${c.host}:${c.port}`;
-    const options = buildOptions(c);
-    console.log('[mqtt] connecting', id, url, {
-      protocolVersion: options.protocolVersion,
-      clientId: options.clientId,
-      clean: options.clean,
-      keepalive: options.keepalive,
-    });
-    const client = mqtt.connect(url, options);
+    let client: MqttClient;
+    try {
+      const options = { ...buildOptions(c), ...loadTlsOptions(c) };
+      console.log('[mqtt] connecting', id, url, {
+        protocolVersion: options.protocolVersion,
+        clientId: options.clientId,
+        clean: options.clean,
+        keepalive: options.keepalive,
+      });
+      client = mqtt.connect(url, options);
+    } catch (error) {
+      this.setStatus(id, 'error', error instanceof Error ? error.message : String(error));
+      return;
+    }
     const entry: Live = { client, latest: new Map(), dirty: new Set(), pending: [] };
     this.live.set(id, entry);
 
@@ -194,7 +201,8 @@ class MqttManager {
     }
     // For reconnecting, if caller didn't pass error but we have a sticky one, keep it.
     const effectiveError = error ?? (status === 'reconnecting' ? this.lastError.get(id) : undefined);
-    this.emit('mqtt:status', { connectionId: id, status, error: effectiveError } as StatusUpdate);
+    const retrying = !!effectiveError && (this.live.get(id)?.client.options.reconnectPeriod ?? 0) > 0;
+    this.emit('mqtt:status', { connectionId: id, status, error: effectiveError, retrying } satisfies StatusUpdate);
   }
 }
 

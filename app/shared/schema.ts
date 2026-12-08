@@ -34,6 +34,12 @@ export const lastWill = z.object({
 });
 export type LastWill = z.infer<typeof lastWill>;
 
+const tlsFiles = z.object({
+  caPath: z.string().optional(),
+  certPath: z.string().optional(),
+  keyPath: z.string().optional(),
+});
+
 /** A broker connection. Flat by design so the form and store stay ergonomic;
  *  the DB layer decides which fields become columns vs. JSON. */
 export const connection = z.object({
@@ -55,6 +61,7 @@ export const connection = z.object({
   connectTimeout: z.number().int().positive().default(30_000),
   reconnectPeriod: z.number().int().nonnegative().default(1_000),
   clean: z.boolean().default(true),
+  tls: tlsFiles.optional(),
 
   // collections
   subscriptions: z.array(subscription).default([]),
@@ -107,6 +114,7 @@ export interface StatusUpdate {
   connectionId: string;
   status: ConnStatus;
   error?: string;
+  retrying?: boolean;
 }
 
 export interface PublishInput {

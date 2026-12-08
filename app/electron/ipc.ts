@@ -37,6 +37,19 @@ export function registerIpc(getWin: () => BrowserWindow | null) {
     manager.disconnect(id);
     connectionsRepo.remove(id);
   });
+  ipcMain.handle("connections:chooseTlsFile", async () => {
+    const win = getWin();
+    const options: Electron.OpenDialogOptions = {
+      title: "Choose a TLS certificate or private key",
+      properties: ["openFile"],
+      filters: [
+        { name: "Certificates and keys", extensions: ["pem", "crt", "cer", "key"] },
+        { name: "All files", extensions: ["*"] },
+      ],
+    };
+    const result = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options);
+    return result.filePaths[0] ?? null;
+  });
 
   ipcMain.handle("mqtt:connect", (_e, id: string) => manager.connect(id));
   ipcMain.handle("mqtt:disconnect", (_e, id: string) => manager.disconnect(id));

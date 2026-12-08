@@ -17,6 +17,10 @@ a local database on your machine.
 - **Connection manager** — save multiple broker connections (host, port,
   credentials, TLS, keepalive, clean session, last will, client ID) with a
   colour tag per connection.
+- **TLS certificates** — choose MQTTS in General and select a PEM CA certificate
+  in Advanced for a private CA. For mutual TLS, select a PEM client certificate
+  and matching unencrypted private key. Saved connections reference the files by
+  path, so keep them in place or reselect them if they move.
 - **Live topic explorer** — an MQTT Explorer-style tree of every topic seen,
   with the latest value inline and a live-update flash as messages arrive.
 - **Per-topic history** — recent messages per topic, with a numeric chart for

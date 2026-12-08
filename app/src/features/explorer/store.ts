@@ -15,6 +15,7 @@ export interface TopicState {
 interface StudioState {
   statuses: Record<string, ConnStatus>;
   errors: Record<string, string | undefined>;
+  retrying: Record<string, boolean | undefined>;
   /** connectionId -> topic -> latest value */
   topics: Record<string, Record<string, TopicState>>;
   paused: boolean;
@@ -32,6 +33,7 @@ interface StudioState {
 export const useStudio = create<StudioState>((set) => ({
   statuses: {},
   errors: {},
+  retrying: {},
   topics: {},
   paused: false,
   sidebarCollapsed: false,
@@ -46,10 +48,11 @@ export const useStudio = create<StudioState>((set) => ({
       return { topics: { ...state.topics, [delta.connectionId]: next } };
     }),
 
-  setStatus: ({ connectionId, status, error }) =>
+  setStatus: ({ connectionId, status, error, retrying }) =>
     set((state) => ({
       statuses: { ...state.statuses, [connectionId]: status },
       errors: { ...state.errors, [connectionId]: error },
+      retrying: { ...state.retrying, [connectionId]: retrying },
     })),
 
   setStatuses: (statuses) => set({ statuses }),

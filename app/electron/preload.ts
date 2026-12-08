@@ -13,6 +13,7 @@ const api: StudioApi = {
     get: (id) => ipcRenderer.invoke('connections:get', id),
     save: (draft) => ipcRenderer.invoke('connections:save', draft),
     remove: (id) => ipcRenderer.invoke('connections:remove', id),
+    chooseTlsFile: () => ipcRenderer.invoke('connections:chooseTlsFile'),
   },
   mqtt: {
     connect: (id) => ipcRenderer.invoke('mqtt:connect', id),

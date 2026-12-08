@@ -56,16 +56,7 @@ const PATTERNS: Array<{ test: RegExp; title: string; hint: HintInput }> = [
   {
     test: /certificate|self.?(signed|cert)|UNABLE_TO_VERIFY|CERT/i,
     title: "TLS certificate error",
-    hint: (ctx) => {
-      const isTls = ctx.protocol === "mqtts" || ctx.protocol === "wss";
-      const insecureAlt: Protocol = isTls ? (ctx.protocol === "wss" ? "ws" : "mqtt") : ctx.protocol;
-      const altPort = getProtocol(insecureAlt)?.port ?? 1883;
-      const host = ctx.host || "broker";
-      if (isTls) {
-        return `The broker certificate for ${ctx.protocol}://${host}:${ctx.port} could not be verified. If you trust this broker, try ${insecureAlt}://${host}:${altPort} (non-TLS) or install the broker CA certificate.`;
-      }
-      return `The broker certificate for ${host}:${ctx.port} could not be verified. Install the broker CA certificate or switch to ${insecureAlt}://${host}:${altPort} with TLS (mqtts/wss).`;
-    },
+    hint: (ctx) => `Check that ${ctx.host} matches the broker certificate and that the certificate is current. For a private CA, select its CA certificate in Advanced. If the broker requires mutual TLS, check your client certificate and key.`,
   },
   {
     test: /EPROTO|protocol error|bad protocol/i,
@@ -114,6 +105,9 @@ function resolveContext(ctx: ParseContext = {}): Required<ParseContext> & { alte
 
 /** Parse a raw error string into a title + actionable hint. Dynamically uses per-protocol versions. */
 export function parseError(raw?: string, ctx: ParseContext = {}): ParsedError {
+  if (raw?.startsWith("TLS setup: ")) {
+    return { title: "TLS configuration error", hint: raw.slice("TLS setup: ".length) };
+  }
   const resolved = resolveContext(ctx);
   if (!raw) {
     return {

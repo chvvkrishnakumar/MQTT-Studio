@@ -16,6 +16,7 @@ export interface StudioApi {
     get(id: string): Promise<Connection | undefined>;
     save(draft: ConnectionDraft): Promise<Connection>;
     remove(id: string): Promise<void>;
+    chooseTlsFile(): Promise<string | null>;
   };
   mqtt: {
     connect(id: string): Promise<void>;

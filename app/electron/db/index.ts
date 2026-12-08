@@ -106,6 +106,7 @@ function rowToConnection(r: ConnRow): Connection {
     connectTimeout: options.connectTimeout ?? 30_000,
     reconnectPeriod: options.reconnectPeriod ?? 1_000,
     clean: options.clean ?? true,
+    tls: options.tls,
     subscriptions: JSON.parse(r.subscriptions_json),
     will: { payloadFormat: 'RAW', ...JSON.parse(r.will_json) },
   };
@@ -133,6 +134,7 @@ export const connections = {
       connectTimeout: c.connectTimeout,
       reconnectPeriod: c.reconnectPeriod,
       clean: c.clean,
+      tls: c.tls,
     });
 
     db.prepare(

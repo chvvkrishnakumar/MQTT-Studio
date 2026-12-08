@@ -53,6 +53,7 @@ export default function Explorer({ connectionId }: { connectionId: string }) {
   const topics = useStudio((s) => s.topics[connectionId]);
   const status = useStudio((s) => s.statuses[connectionId] ?? 'disconnected');
   const error = useStudio((s) => s.errors[connectionId]);
+  const retrying = useStudio((s) => s.retrying[connectionId]);
   const paused = useStudio((s) => s.paused);
   const setPaused = useStudio((s) => s.setPaused);
   const clearTopics = useStudio((s) => s.clearTopics);
@@ -85,9 +86,7 @@ export default function Explorer({ connectionId }: { connectionId: string }) {
   // manager now preserves the error string during retries). Without this,
   // the banner would flicker error -> hidden -> error every reconnectPeriod.
   const showError = !!error && !errorDismissed;
-  // Auto-reconnect enabled → show steady retry indicator instead of toggling
-  // with status. Previous `status==='reconnecting'` toggled every 1s causing flicker.
-  const isRetrying = !!showError && (connection?.reconnectPeriod ?? 0) > 0;
+  const isRetrying = showError && retrying;
   // Banner now stays mounted as 'error'; manager suppresses 'reconnecting' while in error
   const indicatorStatus: ConnStatus = showError ? 'error' : status;
   const parsedError = useMemo(
