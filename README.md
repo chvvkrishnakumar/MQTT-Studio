@@ -1,11 +1,11 @@
-# MQTT Studio — v0.1.1
+# MQTT Studio — v0.1.4
 
 A local-first desktop MQTT client with a live topic explorer — connect to
 brokers, watch topics update in real time, chart numeric values, and publish,
 all from a native app that keeps your connection configs and message history in
 a local database on your machine.
 
-> **v0.1.1 — Auto-update test.** `v0.1.0` was first updater-enabled build; this is OTA test (tiny UI tweak). See [Release Notes](#release-notes) below.
+> **v0.1.4 — Auto-update test.** `v0.1.0` was first updater-enabled build; this is OTA test (tiny UI tweak). See [Release Notes](#release-notes) below.
 
 > **Local-first.** There is no backend and no account. Everything —
 > connections, passwords, and recent message history — lives in a local SQLite
@@ -48,15 +48,15 @@ a local database on your machine.
 
 ### Stable Release — v0.1.1
 
-Download from the **[Releases](https://github.com/chvvkrishnakumar/MQTT-Studio/releases/tag/v0.1.1)** page (recommended):
+Download from the **[Releases](https://github.com/chvvkrishnakumar/MQTT-Studio/releases/tag/v0.1.4)** page (recommended):
 
-- **🍎 macOS (.dmg, arm64 + x64)** — `MQTT-Studio-0.1.1-arm64.dmg` / `*-x64.dmg`
-- **🪟 Windows (.exe / NSIS, x64)** — `MQTT-Studio-0.1.1-x64.exe`
-- **🐧 Linux (.AppImage / .deb, x64)** — `MQTT-Studio-0.1.1-x64.AppImage` / `*.deb`
+- **🍎 macOS (.dmg, arm64 + x64)** — `MQTT-Studio-0.1.4-arm64.dmg` / `*-x64.dmg`
+- **🪟 Windows (.exe / NSIS, x64)** — `MQTT-Studio-0.1.4-x64.exe`
+- **🐧 Linux (.AppImage / .deb, x64)** — `MQTT-Studio-0.1.4-x64.AppImage` / `*.deb`
 
 Tag and publish via workflow:
 ```bash
-git tag v0.1.1 && git push origin v0.1.1
+git tag v0.1.4 && git push origin v0.1.1
 # .github/workflows/build.yml builds on v* tags and attaches to GitHub Release
 ```
 
@@ -68,7 +68,7 @@ Download the latest development build (always points to newest `main` run, no RE
 - **🪟 Windows (.exe / NSIS)** — same page → `installers-windows-latest`
 - **🐧 Linux (.AppImage / .deb)** — same page → `installers-ubuntu-latest`
 
-> **How auto-update works:** Stable links above use `releases/tag/vX.Y.Z` and `MQTT-Studio-X.Y.Z` — the `update-readme` job (`.github/workflows/build.yml:78`) runs on every `v*` tag, does `sed` on `README.md` and pushes `docs: update README download links for vX.Y.Z [skip ci]`. Dev artifacts are not hard-coded; the workflow badge `https://github.com/.../actions/workflows/build.yml` always resolves to the newest run, so no per-run ID update is needed. If you still want per-artifact direct links, the `update-dev-links` job can rewrite them via `github.rest.actions.listWorkflowRunArtifacts`.
+> **How auto-update works:** Stable links above use `releases/tag/v0.1.4X.Y.Z` and `MQTT-Studio-0.1.4X.Y.Z` — the `update-readme` job (`.github/workflows/build.yml:78`) runs on every `v*` tag, does `sed` on `README.md` and pushes `docs: update README download links for vX.Y.Z [skip ci]`. Dev artifacts are not hard-coded; the workflow badge `https://github.com/.../actions/workflows/build.yml` always resolves to the newest run, so no per-run ID update is needed. If you still want per-artifact direct links, the `update-dev-links` job can rewrite them via `github.rest.actions.listWorkflowRunArtifacts`.
 
 > **Note**
 >
@@ -126,11 +126,11 @@ message shapes, shared by the form, DB, IPC, and store.
 
 ## Release Notes
 
-### v0.1.1 — 2026-09-09
+### v0.1.4 — 2026-09-09
 
 OTA test — header shows `v0.1.1`, `Download` button triggers `autoUpdater` (`main.ts:88`).
 
-### v0.1.0 — 2026-09-09
+### v0.1.4 — 2026-09-09
 
 **Flicker & auto-retry**
 
