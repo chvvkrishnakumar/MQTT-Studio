@@ -14,14 +14,15 @@
     "preview": "electron-vite preview",
     "rebuild-deps": "electron-builder install-app-deps",
     "clean:release": "node scripts/clean-release.js",
-    "dist": "electron-vite build && electron-builder && npm run clean:release",
-    "dist:mac": "electron-vite build && electron-builder --mac && npm run clean:release",
-    "dist:win": "electron-vite build && electron-builder --win && npm run clean:release",
-    "dist:linux": "electron-vite build && electron-builder --linux && npm run clean:release"
+    "dist": "electron-vite build && electron-builder --publish never && npm run clean:release",
+    "dist:mac": "electron-vite build && electron-builder --mac --publish never && npm run clean:release",
+    "dist:win": "electron-vite build && electron-builder --win --publish never && npm run clean:release",
+    "dist:linux": "electron-vite build && electron-builder --linux --publish never && npm run clean:release"
   },
   "build": {
     "appId": "com.mqttstudio.app",
     "productName": "MQTT Studio",
+    "artifactName": "MQTT-Studio-${version}-${arch}.${ext}",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -47,6 +48,13 @@
       "target": [
         {
           "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
           "arch": [
             "arm64",
             "x64"

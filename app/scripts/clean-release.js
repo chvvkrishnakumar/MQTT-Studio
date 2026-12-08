@@ -1,11 +1,9 @@
-// Strip everything from release/ except the actual installers.
-// electron-builder also emits auto-update metadata (*.blockmap, *.yml) and
-// intermediate unpacked app folders — none of which users need to install.
+// Keep installers and their updater assets. Remove intermediate build output.
 import { existsSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const dir = 'release';
-const KEEP = new Set(['.dmg', '.exe', '.appimage', '.deb', '.rpm', '.snap', '.zip', '.msi']);
+const KEEP = new Set(['.dmg', '.exe', '.appimage', '.deb', '.rpm', '.snap', '.zip', '.msi', '.blockmap']);
 
 if (!existsSync(dir)) {
   console.log('[clean:release] nothing to clean (no release/ dir)');
@@ -19,8 +17,8 @@ for (const name of readdirSync(dir)) {
   const isDir = statSync(full).isDirectory();
   const ext = path.extname(name).toLowerCase();
 
-  // Drop unpacked build folders and any non-installer file (blockmap, yml, ...).
-  if (isDir || !KEEP.has(ext)) {
+  const updateManifest = /^latest(?:-[\w-]+)?\.yml$/.test(name);
+  if (isDir || (!KEEP.has(ext) && !updateManifest)) {
     rmSync(full, { recursive: true, force: true });
     removed++;
   } else {
@@ -28,6 +26,6 @@ for (const name of readdirSync(dir)) {
   }
 }
 
-console.log(`[clean:release] removed ${removed} non-installer item(s).`);
-console.log('[clean:release] installers:');
+console.log(`[clean:release] removed ${removed} intermediate item(s).`);
+console.log('[clean:release] release assets:');
 for (const f of kept) console.log('  •', f);
